@@ -57,7 +57,6 @@ class Settings(BaseModel):
     start_loc_input: int
     end_loc_input: int
     graph_type: str
-    DEBUG_SMALL_GRAPHS: bool
     MINNODELENGTH: float
     NODESEGLEN: float
     EDGELEN: float
@@ -1050,14 +1049,13 @@ def seqtubemap(
 # Synchronous on purpose: this handler blocks, so it belongs in FastAPI's
 # threadpool rather than on the event loop. The argument is written out in
 # tests/python/test_endpoints_do_not_block_the_event_loop.py.
-@app.get("/json")
+@app.get("/bandage")
 def bandage(
     chrom: str = Query(..., description='Chromosome, e.g. `"chr5, chrX"`'),
     start: int = Query(..., description="Start coordinate"),
     end: int = Query(..., description="End coordinate"),
     graphtype: str = Query(..., description='Graph type: `"mc"` (minigraph-cactus) or `"minigraph"`'),
     version: str = Query("v2", description='pangenome release version: `"v1"` or `"v2"`'),
-    debug_small_graphs: bool = Query(..., description="If true, every node's length is set to the number of basepairs"),
     minnodelen: float = Query(5, description="Minimum node length to draw.\nIf the drawn node length is smaller than this, it defaults to minnodelen."),
     nodeseglen: float = Query(20, description="Node length for each OGDF node"),
     edgelen: float = Query(5, description="Length of edges between nodes"),
@@ -1074,7 +1072,6 @@ def bandage(
     - `end`: int — End coordinate (inclusive)
     - `graphtype`: str — `"mc"` (minigraph-cactus) or `"minigraph"`
     - `version`: str - `"v1"` or `"v2"`
-    - `debug_small_graphs`: bool — If true, each node's length = number of basepairs
     - `minnodelen`: float — Minimum node length to draw
     - `nodeseglen`: float — Node length for every OGDF node
     - `edgelen`: float — Edge length between nodes
@@ -1135,7 +1132,6 @@ def bandage(
     settings = {
         "GRAPHTYPE": graphtype,
         "VERSION": version,
-        "DEBUG_SMALL_GRAPHS": debug_small_graphs,
         "MINNODELENGTH": minnodelen,
         "NODESEGLEN": nodeseglen,
         "EDGELEN": edgelen,
