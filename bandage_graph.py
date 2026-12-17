@@ -221,11 +221,8 @@ class PGNode:
         self.edges.append(edge)
 
     def GetDrawnNodeLength(self):
-        if self.m_settings["DEBUG_SMALL_GRAPHS"]:
-            drawnNodeLength = self.GetLength() # use raw length
-        else:
-            drawnNodeLength = self.m_settings["NODELENPERMB"] * \
-                self.GetLength()/1000000
+        drawnNodeLength = self.m_settings["NODELENPERMB"] * \
+            self.GetLength()/1000000
         if drawnNodeLength < self.m_settings["MINNODELENGTH"]:
             return self.m_settings["MINNODELENGTH"]
         else:
