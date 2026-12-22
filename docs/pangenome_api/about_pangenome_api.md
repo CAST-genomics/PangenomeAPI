@@ -25,9 +25,9 @@ When the response is very large, the page may not render the request URL and res
 
 Alternatively, you can call the API directly by editing the query parameters in the URL. The links below are good starting points — changing the value after each `=` sign will update the corresponding parameter and the response.
 
-Default link for `/json`
+Default link for `/bandage`
 ```
-https://pangenome-api.ucsd.edu:8000/json?chrom=chr1&start=25240000&end=25460000&graphtype=minigraph&version=v2&debug_small_graphs=false&minnodelen=5&nodeseglen=20&edgelen=5&nodelenpermb=1000
+https://pangenome-api.ucsd.edu:8000/bandage?chrom=chr1&start=25240000&end=25460000&graphtype=minigraph&version=v2&minnodelen=5&nodeseglen=20&edgelen=5&nodelenpermb=1000
 ```
 
 Default link for `/seqtubemap`
@@ -37,13 +37,9 @@ https://pangenome-api.ucsd.edu:8000/seqtubemap?chrom=chr1&start=25251923&end=252
 
 ## Functions
 
-### json
+### bandage
 
-`json` function uses the Bandage layout. It takes a genomic region, and returns a JSON file of the queried region with Bandage coordinates and metadata.
-
-```{warning}
-json is currently only available for minigraph v2.
-```
+`bandage` function uses the Bandage layout. It takes a genomic region, and returns a JSON file of the queried region with Bandage coordinates and metadata.
 
 ```{note}
 Due to the tools and commands we used, regions returned with minigraph always extend beyond the queried region on both sides. Please check the actual region and the queried region in the json output for more details.
@@ -59,13 +55,12 @@ General parameters define the region and data requested.
 - `start`: `int` — Start coordinate of the queried region
 - `end`: `int` — End coordinate of the queried region
 - `graphtype`: `str` — `mc` (minigraph-cactus) or `minigraph`
-- `version`: `str` — HPRC reference version: `v1` (release 1) or `v2` (release 2)
+- `version`: `str` — HPRC reference version: `v2` (release 2)
 
 ##### Bandage-specific parameters
 
 Bandage-specific parameters define the visualization, including the drawn length of nodes and edges.
 
-- `debug_small_graphs`: `bool` — If true, each node's drawn length equals its base-pair length
 - `minnodelen`: `float` — Minimum node length to draw. If a node's drawn length falls below `minnodelen`, it is set to `minnodelen`
 - `nodeseglen`: `float` — Node length for each OGDF node
 - `edgelen`: `float` — Drawn edge length between nodes
@@ -73,9 +68,9 @@ Bandage-specific parameters define the visualization, including the drawn length
 
 #### Output
 
-`json` outputs a JSON file with bandage coordinates and metadata attached to graph structures
+`bandage` outputs a JSON file with bandage coordinates and metadata attached to graph structures
 
-Example of `json` output with a short annotation of each entry: 
+Example of `bandage` output with a short annotation of each entry: 
 ```text
 {
     "queried_locus": "GRCh38#0#chr1:25240000-25460000",                  # region the user requested
@@ -175,7 +170,7 @@ seqtubemap is currently only available for minigraph-cactus.
 - `start`: `int` — Start coordinate of the queried region
 - `end`: `int` — End coordinate of the queried region
 - `graphtype`: `str` — `mc` (minigraph-cactus) or `minigraph`
-- `version`: `str` — HPRC reference version: `v1` (release 1) or `v2` (release 2)
+- `version`: `str` — HPRC reference version: `v2` (release 2)
 - `pathnumoption`: `str` - options for the number of path: "compressed" (compress same path as one single path) or "normal" (show each path separately)
 - `nodewidthoption`: `str` - options for the width of sequence nodes: "compressed" (scale node width with log2 of number of bp) or "normal" (scale node width linearly with number of bp)
 - `minigraphnode` : `int` - minigraph node ID if the queried region is based on a minigraph node. This will color the sequence tube map tracks based on the Point Cloud Local Ancestry Inference colors of associated minigraph node

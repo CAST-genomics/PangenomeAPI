@@ -2,14 +2,7 @@
 
 ## Hosted datasets
 
-The Pangenome Browser currently hosts datasets from the HPRC version 1 and version 2 releases:
-
-**Version 1 - HPRC release 1**
-
-- 47 phased, diploid genome assemblies (94 haplotypes, CHM13, GRCh38)
-- Pangenome Browser features not available for version 1 graphs: PCLAI and PCLAI chart
-
-**Version 2 - HPRC release 2**
+The Pangenome Browser currently hosts datasets from the HPRC Release 2:
 
 - 232 phased, diploid genome assemblies (464 haplotypes, CHM13, GRCh38)
 - All features in the Pangenome Browser are available for version 2 graphs
@@ -22,9 +15,7 @@ The Pangenome Browser currently supports Minigraph in Bandage layout, and Minigr
 
 Minigraph graph was built by starting from the reference assembly, and iteratively and progressively adding in additional assemblies. Minigraph graph represents *structural variants (SVs) larger than 50 bp*. It is the default graph type used by the UCSD Pangenome Browser. The visualization of the Minigraph graph is rendered using the same layout algorithm as implemented in [Bandage](https://rrwick.github.io/Bandage/).
 
-- Minigraph HPRC Resources
-  - [Minigraph Release 1](https://github.com/human-pangenomics/hpp_pangenome_resources#minigraph) - HPRC Release 1 reference Minigraph
-  - [Minigraph Release 2](https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=pangenomes/scratch/2025_09_08_minigraph_cactus/) - HPRC Release 2 reference Minigraph
+- [Minigraph Release 2](https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=pangenomes/scratch/2025_09_08_minigraph_cactus/) - HPRC Release 2 reference Minigraph
 - [Minigraph GitHub](https://github.com/lh3/minigraph) - GitHub page of the minigraph tool
 - [Minigraph Paper](https://link.springer.com/article/10.1186/s13059-020-02168-z) - "The design and construction of reference pangenome graphs with minigraph"
 
@@ -32,9 +23,7 @@ Minigraph graph was built by starting from the reference assembly, and iterative
 
 Minigraph-Cactus graph extends the Minigraph pangenome with a base-level alignment of the homology relationships between the assemblies using the Cactus genome aligner. It retains the structure of the Minigraph pangenome. In the Pangenome Browser, Minigraph-Cactus graph visualization is only available by clicking a Minigraph node. The visualization of the Minigraph-Cactus graph is rendered in [Sequence Tube Map](https://github.com/vgteam/sequencetubemap).
 
-- Minigraph-Cactus
-  - [Minigraph-Cactus Release 1](https://github.com/human-pangenomics/hpp_pangenome_resources#minigraph-cactus) - HPRC Release 1 reference Minigraph-Cactus
-  - [Minigraph-Cactus Release 2](https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=pangenomes/scratch/2025_09_08_minigraph_cactus/) - HPRC Release 2 reference Minigraph-Cactus
+- [Minigraph-Cactus Release 2](https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=pangenomes/scratch/2025_09_08_minigraph_cactus/) - HPRC Release 2 reference Minigraph-Cactus
 - [Minigraph-Cactus Pipeline](https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md) - The Minigraph-Cactus Pangenome Pipeline
 - [Minigraph-Cactus Paper](https://www.nature.com/articles/s41587-023-01793-w) - "Pangenome graph construction from genome alignments with Minigraph-Cactus"
 
@@ -50,11 +39,7 @@ Selecting the assembly view will open a box with available assemblies. When an a
 
 Selecting the population view will open a box with available populations. When a population is selected, the graph is rendered as a heatmap: each node is colored according to the percentage of assemblies within that population that traverse it:
 
-- solid red indicates 100% of the population's assemblies traverse the node
-- solid blue indicates 0% of the population's assemblies traverse the node
-- intermediate percentages fall on a gradient between the two
-
-Hovering over a node displays a full breakdown across all populations: for each population, the number of assemblies traversing the node and the percentage of that population's assemblies traversing it.
+Clicking a node will open a window which displays a full breakdown across all populations: for each population, the number of assemblies traversing the node and the percentage of that population's assemblies traversing it.
 
 ### PCLAI (Point Cloud Local Ancestry Inference) view
 
@@ -110,7 +95,6 @@ The Pangenome Browser interface is organized into three regions: a top toolbar, 
 
 #### Top toolbar (left to right)
 
-- **Version toggle** — switch between data releases
 - **Search box** — enter a gene name or genomic coordinates to load a region
 - **[Print icon]** — export the current annotation track, pangenome graph, or PCLAI chart
 - **PCLAI chart** — opens a PCA (principal component analysis) chart. It is accessible at any time, but is most relevant when viewing the PCLAI display mode

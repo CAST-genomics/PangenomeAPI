@@ -121,18 +121,12 @@ The PangenomeAPI requires a set of datasets, including the pangenome reference a
 List of datasets required:
 
 **Reference File**
-- 3.1G, [GRCh38 minigraph version1 reference](https://s3-us-west-2.amazonaws.com/human-pangenomics/pangenomes/freeze/freeze1/minigraph/hprc-v1.0-minigraph-grch38.gfa.gz), `hprc-v1.0-minigraph-grch38.gfa.gz`
 - 3.3G, [GRCh38 minigraph version2 reference](https://s3-us-west-2.amazonaws.com/human-pangenomics/pangenomes/scratch/2025_02_28_minigraph_cactus/hprc-v2.0-mc-grch38/hprc-v2.0-mc-grch38.sv.gfa.gz), `hprc-v2.0-mc-grch38.sv.gfa.gz`
-- 5.6G, [GRCh38 minigraph cactus version 1 reference](https://s3-us-west-2.amazonaws.com/human-pangenomics/pangenomes/freeze/freeze1/minigraph-cactus/hprc-v1.1-mc-grch38/hprc-v1.1-mc-grch38.gbz), `hprc-v1.1-mc-grch38.gbz`
 - 8.7G, [GRCh38 minigraph cactus version 2 reference](https://s3-us-west-2.amazonaws.com/human-pangenomics/pangenomes/scratch/2025_02_28_minigraph_cactus/hprc-v2.0-mc-grch38/hprc-v2.0-mc-grch38.gbz), `hprc-v2.0-mc-grch38.gbz`
 
 **Walk File**
-- 9.9M, minigraph version1 walk file, `hprc_v1.0_minigraph_filtered_with_id.walk.gz`
-- 415, minigraph version1 walk file (tabix), `hprc_v1.0_minigraph_filtered_with_id.walk.gz.tbi`
 - 3.5G, minigraph version2 walk file, `v1_1_hprc_v2.0_minigraph.sorted.pclai.walk.gz`
 - 688, minigraph version2 walk file (tabix),  `v1_1_hprc_v2.0_minigraph.sorted.pclai.walk.gz.tbi`
-- 3.3G, minigraph cactus version1 walk file, `hprc-v1.1-mc-grch38-mapped-flattened.walk.gz`
-- 76K, minigraph cactus version1 walk file (tabix), `hprc-v1.1-mc-grch38-mapped-flattened.walk.gz.tbi`
 - 250G, minigraph cactus version2 walk file, `hprc-v2.0-mc-grch38.walk.gz`
 - 157K, minigraph cactus version2 walk file (tabix), `hprc-v2.0-mc-grch38.walk.gz.tbi`
 
@@ -158,13 +152,6 @@ uvicorn main:app \
   --port 8000 \
   --ssl-keyfile /path/to/your.key \
   --ssl-certfile /path/to/your.pem
-```
-
-```{warning}
-Current restrictions for the API during development
-
-- json is only available for minigraph v2.
-- seqtubemap is only available for minigraph-cactus
 ```
 
 ```{note}
